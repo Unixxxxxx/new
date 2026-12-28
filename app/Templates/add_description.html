@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Description{% endblock %}
+
+{% block content %}
+
+<h2>Add New Description</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Save Description
+    </button>
+
+</form>
+
+{% endblock %}

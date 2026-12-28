@@ -1,1 +1,39 @@
-<h1> This is a Home page </h1>
+{% extends 'base.html' %}
+
+{% block title %}Home Page{% endblock %}
+
+{% block content %}
+
+<h2>All Descriptions</h2>
+
+<a href="{% url 'home:add_description' %}" class="btn">
+    Add New Description
+</a>
+
+<br><br>
+
+{% for item in descriptions %}
+
+<div class="card">
+
+    <h2>{{ item.title }}</h2>
+
+    <p>{{ item.short_description }}</p>
+
+    <a href="{% url 'home:description_detail' item.id %}">
+        Read More
+    </a>
+
+    <p>
+        <small>Created: {{ item.created_at }}</small>
+    </p>
+
+</div>
+
+{% empty %}
+
+<p>No descriptions available.</p>
+
+{% endfor %}
+
+{% endblock %}
