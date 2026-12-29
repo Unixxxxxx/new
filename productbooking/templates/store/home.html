@@ -1,0 +1,239 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}Home | MyStore{% endblock %}
+
+{% block content %}
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            WELCOME TO MYSTORE
+        </span>
+
+        <h1>
+            Discover Products <br>
+            That You <span>Love.</span>
+        </h1>
+
+        <p>
+            Explore our exclusive collection of quality products.
+            Find your favourites at amazing prices.
+        </p>
+
+        <a href="#products" class="hero-btn">
+            Explore Products →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- PRODUCT SECTION -->
+
+<section class="products-section" id="products">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-tag">
+                OUR COLLECTION
+            </span>
+
+            <h2>Explore Our Products</h2>
+
+            <p>
+                Find the perfect product for your needs.
+            </p>
+
+        </div>
+
+        <span class="product-count">
+            {{ products.count }} Products
+        </span>
+
+    </div>
+
+
+    <!-- PRODUCT GRID -->
+
+    <div class="product-container">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            <!-- IMAGE -->
+
+            <div class="product-image">
+
+                {% if product.image %}
+
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.name }}"
+                >
+
+                {% else %}
+
+                <div class="no-image">
+                    No Image Available
+                </div>
+
+                {% endif %}
+
+                {% if product.quantity > 0 %}
+
+                <span class="stock-badge">
+                    In Stock
+                </span>
+
+                {% else %}
+
+                <span class="out-badge">
+                    Sold Out
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- PRODUCT INFORMATION -->
+
+            <div class="product-details">
+
+                <h3>{{ product.name }}</h3>
+
+                <p class="product-description">
+                    {{ product.description }}
+                </p>
+
+
+                <!-- PRICE -->
+
+                <div class="price-section">
+
+                    <span class="price-label">
+                        Price
+                    </span>
+
+                    <h2 class="product-price">
+                        ₹{{ product.price|floatformat:2 }}
+                    </h2>
+
+                </div>
+
+
+                <!-- STOCK -->
+
+                <p class="stock-info">
+
+                    Available Quantity:
+
+                    <strong>
+                        {{ product.quantity }}
+                    </strong>
+
+                </p>
+
+
+                <!-- QUANTITY SELECTOR -->
+
+                {% if product.quantity > 0 %}
+
+                <form method="post" action="#" class="booking-form">
+
+                    {% csrf_token %}
+
+                    <label for="quantity-{{ product.id }}">
+                        Select Quantity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quantity-{{ product.id }}"
+                        name="quantity"
+                        min="1"
+                        max="{{ product.quantity }}"
+                        value="1"
+                        required
+                    >
+
+                    <button type="submit" class="book-btn">
+                        Book Now →
+                    </button>
+
+                </form>
+
+                {% else %}
+
+                <button class="book-btn disabled-btn" disabled>
+                    Currently Unavailable
+                </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-products">
+
+            <h2>No Products Available</h2>
+
+            <p>
+                Please check back later for new products.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- BENEFITS SECTION -->
+
+<section class="benefits">
+
+    <div class="benefit-item">
+
+        <h3>Quality Products</h3>
+
+        <p>Carefully selected products.</p>
+
+    </div>
+
+    <div class="benefit-item">
+
+        <h3>Best Prices</h3>
+
+        <p>Affordable prices for everyone.</p>
+
+    </div>
+
+    <div class="benefit-item">
+
+        <h3>Easy Booking</h3>
+
+        <p>Simple and convenient shopping.</p>
+
+    </div>
+
+</section>
+
+
+{% endblock %}
+

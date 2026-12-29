@@ -1,0 +1,138 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}MyStore | Online Shopping{% endblock %}
+    </title>
+
+    <meta name="description"
+          content="Explore and book quality products at MyStore.">
+
+    <link rel="stylesheet"
+          href="{% static 'store/css/style.css' %}?v=3">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="/" class="logo">
+                My<span>Store.</span>
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="/" class="active">Home</a>
+                </li>
+
+                <li>
+                    <a href="/">Products</a>
+                </li>
+
+                <li>
+                    <a href="#">About</a>
+                </li>
+
+                <li>
+                    <a href="#">Contact</a>
+                </li>
+
+            </ul>
+
+            <div class="nav-actions">
+
+                <a href="/admin/" class="admin-btn">
+                    Admin
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+
+                <h2 class="footer-logo">
+                    My<span>Store.</span>
+                </h2>
+
+                <p>
+                    Your trusted online shopping destination.
+                    Discover quality products at affordable prices.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <a href="/">Home</a>
+                <a href="/">Products</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Customer Support</h3>
+
+                <a href="#">Help Center</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 MyStore. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
+
